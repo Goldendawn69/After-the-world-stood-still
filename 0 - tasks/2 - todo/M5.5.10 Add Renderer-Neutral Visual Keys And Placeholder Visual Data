@@ -1,0 +1,61 @@
+# M5.5.10 Add Renderer-Neutral Visual Keys And Placeholder Visual Data
+
+Status: Todo  
+Priority: Medium  
+Size: Medium/Large  
+Tags: visuals, renderer-neutral, sprites, webgl, placeholders, data-driven
+
+## Goal
+
+Add renderer-neutral visual keys and placeholder visual data so future sprites, layered 2D, or WebGL experiments can map from content/state data instead of hardcoded shape assumptions.
+
+This does not add final art. It only creates stable visual identifiers and keeps the current placeholder view working.
+
+## Scope
+
+- Add visual metadata to relevant content definitions.
+- Add keys such as:
+  - `spriteKey`
+  - `iconKey`
+  - `effectKey`
+  - `hudKey`
+  - `placeholderKey`
+- Move obvious placeholder colours/shapes into view data where practical.
+- Keep current Phaser placeholder rendering working.
+- Ensure player, enemies, pickups, projectiles, grenades, rooms, and body HUD states can expose visual keys.
+
+## Out of Scope
+
+- Do not add final sprites.
+- Do not add WebGL renderer.
+- Do not add tilemaps.
+- Do not redesign the HUD.
+- Do not change gameplay rules.
+
+## Acceptance Criteria
+
+- Player visual state has stable visual keys.
+- Enemy/mannequin type data exposes visual keys.
+- Pickup/item data exposes visual keys.
+- Weapon/projectile/grenade data exposes visual keys where practical.
+- Room data can expose room/door visual keys.
+- Current placeholder renderer still works when real assets are missing.
+- Simulation systems do not depend on Phaser shape details.
+
+## Tests Required
+
+- Unit tests cover visual key fallback behaviour.
+- Unit tests cover enemy/item visual metadata existence.
+- Build confirms no missing imports or asset assumptions.
+- Playwright smoke test confirms the Phaser page still renders.
+- Run:
+  - `npm test`
+  - `npm run build`
+  - `npm run test:e2e`
+
+## Manual Checks
+
+- Confirm player still appears.
+- Confirm mannequins still appear.
+- Confirm projectiles, grenades, pickups, doors, and room shell still appear.
+- Confirm body HUD still updates.

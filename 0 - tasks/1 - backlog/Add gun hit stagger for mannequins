@@ -1,0 +1,39 @@
+# Add Gun Hit Stagger For Mannequins
+
+Status: Backlog  
+Priority: Medium  
+Size: Small/Medium  
+Tags: combat, mannequins, shooting, hit-feedback, stagger, balance
+
+## Goal
+
+Make mannequins briefly stagger when hit by gunfire.
+
+In the final graphical version, this should become a visible hit reaction or stagger animation. For the current proof of concept, the mannequin can simply stop moving for a short moment after being shot.
+
+This should make gunfire feel more impactful and help reduce overwhelming horde pressure without directly lowering mannequin danger too much.
+
+## Problem
+
+Right now, shooting mannequins damages them, but they can keep pushing forward immediately.
+
+This can make combat feel less satisfying because shots do not visibly affect the mannequin’s movement. It can also make crowded rooms feel overwhelming, because even accurate shots do not create much breathing room.
+
+## Scope
+
+- Add a short stagger effect when a mannequin is hit by a bullet.
+- During stagger, the mannequin should briefly stop or heavily slow movement.
+- The first proof-of-concept version can use a simple timer, such as around `0.5s` to `1s`.
+- Stagger should be driven by simulation state, not only by visuals.
+- Add a simple visual/readability cue if easy, such as a brief tint, shake, flash, or small hit marker.
+- Keep the logic ready for future animation-based stagger.
+- Preserve existing damage and death behaviour.
+
+## Example Behaviour
+
+```txt
+Player shoots mannequin.
+Bullet hits.
+Mannequin takes damage.
+Mannequin briefly stops moving.
+After stagger timer ends, mannequin resumes chasing.

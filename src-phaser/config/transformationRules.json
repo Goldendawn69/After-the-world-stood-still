@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "notes": {
+    "language": "British English",
+    "purpose": "Narrative text and configurable gameplay penalties for player transformation. This file is data only; systems should apply these rules in a later migration story.",
+    "stackingModel": "Single part effects stack first. Combined effects apply when all required parts are present and may add extra penalties or override capabilities."
+  },
+  "tracks": {
+    "feminisation": {
+      "label": "Feminisation",
+      "appliesWhen": {
+        "skipIfFeminisationAtLeast": 1
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "atProgress": 0.25,
+          "entries": [
+            {
+              "id": "fem_1_001",
+              "text": "A warm pressure rolls through you, shifting your balance as your body begins to soften."
+            },
+            {
+              "id": "fem_1_002",
+              "text": "The first change creeps in under your skin, subtle but impossible to mistake."
+            },
+            {
+              "id": "fem_1_003",
+              "text": "Your frame feels lighter for a moment, as though your body is being gently redrawn."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "atProgress": 0.5,
+          "entries": [
+            {
+              "id": "fem_2_001",
+              "text": "The changes deepen, softening your shape and making your old proportions feel unfamiliar."
+            },
+            {
+              "id": "fem_2_002",
+              "text": "Your body settles further into a feminine outline, each movement feeling subtly different."
+            },
+            {
+              "id": "fem_2_003",
+              "text": "A second wave passes through you, leaving your stance and figure noticeably changed."
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "atProgress": 0.75,
+          "entries": [
+            {
+              "id": "fem_3_001",
+              "text": "The transformation presses on, refining your body into a shape that feels less and less like the one you started with."
+            },
+            {
+              "id": "fem_3_002",
+              "text": "Your body continues to feminise, the changes now too complete to ignore."
+            },
+            {
+              "id": "fem_3_003",
+              "text": "Another surge leaves you changed again, your old form slipping further out of reach."
+            }
+          ]
+        },
+        {
+          "stage": 4,
+          "atProgress": 1,
+          "entries": [
+            {
+              "id": "fem_4_001",
+              "text": "The final feminine changes settle into place. Further contact will begin turning you into a mannequin."
+            },
+            {
+              "id": "fem_4_002",
+              "text": "Your human body finishes reshaping into its new feminine form, leaving the mannequin change waiting behind it."
+            },
+            {
+              "id": "fem_4_003",
+              "text": "The first transformation completes. You are fully feminised, and the next touch will be far worse."
+            }
+          ]
+        }
+      ]
+    },
+    "mannequinParts": {
+      "leftArm": {
+        "label": "Left Arm",
+        "role": "offHand",
+        "entries": [
+          {
+            "id": "mannequin_left_arm_001",
+            "text": "Your left arm smooths into stiff mannequin material, making every throw and adjustment clumsy."
+          },
+          {
+            "id": "mannequin_left_arm_002",
+            "text": "The mannequin change claims your left arm, locking away the quick corrections you rely on."
+          },
+          {
+            "id": "mannequin_left_arm_003",
+            "text": "Your left arm hardens from shoulder to hand, moving with a delayed, awkward stiffness."
+          }
+        ],
+        "effects": {
+          "moveSpeedMultiplier": 1,
+          "shootRateMultiplier": 0.9,
+          "shootSpreadAdd": 0.12,
+          "throwPowerMultiplier": 0.65,
+          "throwSpreadAdd": 0.28
+        }
+      },
+      "rightArm": {
+        "label": "Right Arm",
+        "role": "gunHand",
+        "entries": [
+          {
+            "id": "mannequin_right_arm_001",
+            "text": "Your gun hand stiffens into mannequin plastic. You fumble the weapon across, losing accuracy."
+          },
+          {
+            "id": "mannequin_right_arm_002",
+            "text": "Your trigger arm locks and smooths over, forcing you to handle your weapon with the wrong hand."
+          },
+          {
+            "id": "mannequin_right_arm_003",
+            "text": "The mannequin change takes your right arm, leaving your shots slower and less controlled."
+          }
+        ],
+        "effects": {
+          "moveSpeedMultiplier": 1,
+          "shootRateMultiplier": 0.65,
+          "shootSpreadAdd": 0.2,
+          "throwPowerMultiplier": 0.75,
+          "throwSpreadAdd": 0.22
+        }
+      },
+      "torso": {
+        "label": "Torso",
+        "role": "core",
+        "entries": [
+          {
+            "id": "mannequin_torso_001",
+            "text": "Your torso stiffens into smooth mannequin material, making every movement heavy and delayed."
+          },
+          {
+            "id": "mannequin_torso_002",
+            "text": "The change spreads through your core, locking your body into a rigid, awkward posture."
+          },
+          {
+            "id": "mannequin_torso_003",
+            "text": "Your torso hardens, dragging down your movement and making each action feel laboured."
+          }
+        ],
+        "effects": {
+          "moveSpeedMultiplier": 0.55,
+          "shootRateMultiplier": 0.8,
+          "shootSpreadAdd": 0.12,
+          "throwPowerMultiplier": 0.8,
+          "throwSpreadAdd": 0.12
+        }
+      },
+      "face": {
+        "label": "Face",
+        "role": "senses",
+        "entries": [
+          {
+            "id": "mannequin_face_001",
+            "text": "Your features smooth into blank mannequin stillness, dulling your focus."
+          },
+          {
+            "id": "mannequin_face_002",
+            "text": "The mannequin change washes over your face, leaving your reactions slower and less certain."
+          },
+          {
+            "id": "mannequin_face_003",
+            "text": "Your face hardens into an expressionless mask, making the room feel distant and harder to read."
+          }
+        ],
+        "effects": {
+          "moveSpeedMultiplier": 0.9,
+          "shootRateMultiplier": 0.9,
+          "shootSpreadAdd": 0.1,
+          "throwPowerMultiplier": 0.9,
+          "throwSpreadAdd": 0.1
+        }
+      },
+      "leftLeg": {
+        "label": "Left Leg",
+        "role": "movement",
+        "entries": [
+          {
+            "id": "mannequin_left_leg_001",
+            "text": "Your left leg hardens into mannequin plastic, dragging heavily with every step."
+          },
+          {
+            "id": "mannequin_left_leg_002",
+            "text": "The change claims your left leg, turning movement into an uneven, stiff shuffle."
+          },
+          {
+            "id": "mannequin_left_leg_003",
+            "text": "Your left leg locks into a rigid mannequin shape, slowing your escape."
+          }
+        ],
+        "effects": {
+          "moveSpeedMultiplier": 0.7
+        }
+      },
+      "rightLeg": {
+        "label": "Right Leg",
+        "role": "movement",
+        "entries": [
+          {
+            "id": "mannequin_right_leg_001",
+            "text": "Your right leg stiffens into mannequin material, making each stride shorter and more desperate."
+          },
+          {
+            "id": "mannequin_right_leg_002",
+            "text": "The mannequin change grips your right leg, dragging your pace down at once."
+          },
+          {
+            "id": "mannequin_right_leg_003",
+            "text": "Your right leg hardens and refuses to move properly, ruining your rhythm."
+          }
+        ],
+        "effects": {
+          "moveSpeedMultiplier": 0.7
+        }
+      }
+    },
+    "combinedEffects": [
+      {
+        "id": "both_legs_locked",
+        "label": "Both Legs Locked",
+        "requiresParts": ["leftLeg", "rightLeg"],
+        "entries": [
+          {
+            "id": "combo_both_legs_001",
+            "text": "Both legs are mannequin-stiff. You can no longer move under your own power."
+          },
+          {
+            "id": "combo_both_legs_002",
+            "text": "With both legs transformed, your escape stops dead. You are rooted in place."
+          }
+        ],
+        "effects": {
+          "canMove": false
+        }
+      },
+      {
+        "id": "both_arms_compromised",
+        "label": "Both Arms Compromised",
+        "requiresParts": ["leftArm", "rightArm"],
+        "entries": [
+          {
+            "id": "combo_both_arms_001",
+            "text": "Both arms are compromised, making weapons and throws barely manageable."
+          },
+          {
+            "id": "combo_both_arms_002",
+            "text": "With both arms turning mannequin-stiff, every shot and throw becomes painfully unreliable."
+          }
+        ],
+        "effects": {
+          "shootRateMultiplier": 0.45,
+          "shootSpreadAdd": 0.35,
+          "throwPowerMultiplier": 0.45,
+          "throwSpreadAdd": 0.35
+        }
+      },
+      {
+        "id": "torso_and_leg_drag",
+        "label": "Locked Core And Leg",
+        "requiresParts": ["torso"],
+        "requiresAnyPart": ["leftLeg", "rightLeg"],
+        "entries": [
+          {
+            "id": "combo_torso_leg_001",
+            "text": "Your rigid torso makes the transformed leg even harder to drag forward."
+          }
+        ],
+        "effects": {
+          "moveSpeedMultiplier": 0.65
+        }
+      },
+      {
+        "id": "torso_and_gun_hand",
+        "label": "Locked Core And Gun Hand",
+        "requiresParts": ["torso", "rightArm"],
+        "entries": [
+          {
+            "id": "combo_torso_gun_hand_001",
+            "text": "Your stiff core and ruined gun hand make steady shooting almost impossible."
+          }
+        ],
+        "effects": {
+          "shootRateMultiplier": 0.7,
+          "shootSpreadAdd": 0.2
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+# Add Save / Load Menu With Save Slots
+
+Status: Backlog  
+Priority: Medium  
+Size: Medium/Large  
+Tags: save-system, load-system, ui, persistence, save-slots, json-theme, menu
+
+## Goal
+
+Add a DOM-based Save / Load menu that lets the player save and load game progress from a small number of visible save slots.
+
+The menu should be styled through theme/config data rather than hardcoded colours, so the look can be adjusted later without editing large UI files.
+
+The first version should support three save slots.
+
+## Inspiration
+
+The menu should feel like an in-game save screen with:
+
+- a title/header
+- close button
+- save slot rows
+- save buttons
+- load buttons
+- delete/clear buttons
+- import/export options as future-friendly hooks
+- clear visual separation between browser/local saves and any future file import/export options
+
+The design does not need to copy the reference exactly, but it should support the same general idea: visible slots, clear actions, and a configurable colour theme.
+
+## Problem
+
+The game will eventually need persistent progress, unlocks, resources, rescued NPCs, inventory, and run outcomes.
+
+If saving/loading is added without a clear menu and storage shape, future systems may each invent their own persistence logic.
+
+The save UI also needs to avoid hardcoded colours because the project is moving towards configurable, renderer-neutral content/state where practical.
+
+## Scope
+
+- Add a Save / Load menu overlay.
+- Allow the menu to be opened from a keybind or debug/menu action.
+- Add three save slots.
+- Allow saving to a selected slot.
+- Allow loading from a selected slot.
+- Allow clearing/deleting a selected slot.
+- Show whether a slot is empty or occupied.
+- Show basic save metadata for occupied slots, such as:
+  - save name or slot label
+  - saved date/time
+  - current room or progress summary if available
+  - player state summary if available
+- Store save data in browser storage for the proof of concept.
+- Add a theme/config file for the save menu colours.
+- Keep menu styling DOM-based.
+- Keep the old prototype untouched.
+
+## Save Slot Behaviour
+
+Each slot should support:
+
+- Save
+- Load
+- Clear/Delete
+
+For the first version:
+
+```txt
+Slot 1
+Slot 2
+Slot 3
+
+---
+
+Suggested Save Data Shape
+{
+  version: 1,
+  slotId: "slot-1",
+  savedAt: "2026-05-11T00:00:00.000Z",
+  label: "Slot 1",
+  progress: {
+    currentRoomId: "room_1",
+    completedRuns: 0,
+    failedRuns: 0,
+    unlockedFeatures: []
+  },
+  player: {
+    startingMode: "default",
+    transformationState: null
+  },
+  resources: {
+    healingBottles: 0,
+    materials: {}
+  }
+}
+
+---
+
+Theme / Colour Configuration
+
+Save menu colours should not be hardcoded directly into the UI logic.
+
+Add a JSON or JS config module for save menu theme values.
+
+Example:
+
+{
+  "saveMenu": {
+    "panelBackground": "#101010",
+    "panelBorder": "#000000",
+    "headerGradientStart": "#9dbce8",
+    "headerGradientEnd": "#efb7d8",
+    "rowBackground": "#111111",
+    "rowBorder": "#242424",
+    "buttonGradientStart": "#9dbce8",
+    "buttonGradientEnd": "#efb7d8",
+    "buttonText": "#202020",
+    "mutedText": "#888888",
+    "dangerButtonBackground": "#e6b2d0",
+    "dangerButtonText": "#202020"
+  }
+}

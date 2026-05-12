@@ -1,0 +1,21 @@
+{
+  "name": "mannequin-tf-game-phaser-migration",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test \"src-phaser/**/*.test.js\"",
+    "test:browser": "playwright test",
+    "test:e2e": "playwright test",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0",
+    "vite": "^5.4.11"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1"
+  }
+}

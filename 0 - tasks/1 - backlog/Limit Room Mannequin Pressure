@@ -1,0 +1,45 @@
+# Limit Room Mannequin Pressure
+
+Status: Backlog  
+Priority: Medium  
+Size: Small/Medium  
+Tags: mannequins, spawning, room-balance, difficulty, pacing
+
+## Goal
+
+Prevent rooms from becoming overwhelming by limiting how many mannequins can be active in a room at once.
+
+Right now, a room can sometimes fill with too many mannequins, which makes the game challenging but can also become messy, stressful, and hard to read. The goal is to keep pressure high without turning every room into an unavoidable horde.
+
+## Problem
+
+The current spawning behaviour can allow around 10 mannequins in a room at once.
+
+This creates a few issues:
+
+- rooms can feel overcrowded
+- player movement becomes too restricted
+- combat readability drops
+- transformation danger may feel unfair rather than tense
+- the game starts to feel like constant horde management instead of room survival
+
+## Scope
+
+- Add a maximum active mannequin count per room.
+- Allow each room to define its own mannequin limit.
+- Use room data/config rather than hardcoding the value in the spawn system.
+- Stop spawning new mannequins while the room is at its active limit.
+- Resume spawning when mannequins are killed or removed.
+- Keep random spawning, but within the room limit.
+- Preserve existing mannequin behaviour once spawned.
+
+## Example Room Data
+
+```js
+{
+  id: "room-1",
+  name: "Showroom",
+  mannequinPressure: {
+    maxActive: 4
+  }
+}

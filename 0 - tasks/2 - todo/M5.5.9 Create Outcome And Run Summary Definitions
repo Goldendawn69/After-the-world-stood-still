@@ -1,0 +1,60 @@
+# M5.5.9 Create Outcome And Run Summary Definitions
+
+Status: Todo  
+Priority: Medium  
+Size: Medium  
+Tags: outcomes, game-over, success, run-summary, hud, data-driven
+
+## Goal
+
+Centralise outcome ids, outcome copy, HUD status labels, and run-summary fields so success/game-over variants are not scattered across scene code and overlay code.
+
+This prepares for more endings, mission loot, rescued NPCs, transformation outcome tracking, and future meta progression.
+
+## Scope
+
+- Add an outcome definition module.
+- Define current outcome ids:
+  - escaped
+  - timer_conversion
+  - full_conversion
+- Move overlay title/message copy into outcome data.
+- Move HUD status labels into outcome/status data where practical.
+- Define run-summary fields in data.
+- Keep existing outcome overlay behaviour working.
+
+## Out of Scope
+
+- Do not add new endings.
+- Do not add persistent run history.
+- Do not add meta progression.
+- Do not change transformation rules.
+- Do not redesign the overlay.
+
+## Acceptance Criteria
+
+- Outcome overlay reads title/message from outcome definitions.
+- Run summary uses a defined field list.
+- Existing escaped outcome still works.
+- Existing timer-conversion outcome still works.
+- Existing full-conversion outcome still works.
+- Restart from outcome overlay still works.
+
+## Tests Required
+
+- Unit tests cover outcome definition lookup.
+- Unit tests cover summary field formatting.
+- Unit tests cover fallback behaviour for unknown outcome ids.
+- Playwright coverage confirms at least one overlay still appears correctly if lightweight enough.
+- Run:
+  - `npm test`
+  - `npm run build`
+  - `npm run test:e2e`
+
+## Manual Checks
+
+- Escape through finale and confirm success overlay copy.
+- Lose through mannequin conversion and confirm game-over copy.
+- Lose through mannequin timer and confirm timer-conversion copy.
+- Confirm summary stats still display.
+- Confirm restart works from the overlay.

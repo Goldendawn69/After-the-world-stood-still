@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mannequin Escape</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hud-panel">
+       <div class="title-block">
+         <div>
+           <p class="eyebrow">Loot Extraction Survival</p>
+           <h1>Mannequin Escape</h1>
+         </div>
+        <p class="subtitle">Break through the horde, manage your transformation, and survive until extraction arrives.</p>
+      </div>
+
+      <div class="hud-grid">
+        <article class="stat-card">
+          <span class="stat-label">Room Timer</span>
+          <strong id="escapeTimer" class="stat-value">15:00</strong>
+          <p id="escapeNote" class="stat-note">Room 1 is in progress.</p>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Current Room</span>
+          <strong id="roomName" class="stat-value">Showroom Breach</strong>
+          <p id="roomObjective" class="stat-note">Hold out until the route opens.</p>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Mannequin Timer</span>
+          <strong id="conversionTimer" class="stat-value">Safe</strong>
+          <p class="stat-note">Starts after your first mannequin change.</p>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Identity</span>
+          <strong id="identityState" class="stat-value">Male</strong>
+          <p id="identityNote" class="stat-note">No transformation yet.</p>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Transformation</span>
+          <strong id="transformValue" class="stat-value">0%</strong>
+          <p class="stat-note">Reaching 100% means full mannequin conversion.</p>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Extraction Hold</span>
+          <strong id="extractionHoldValue" class="stat-value">0.0s</strong>
+          <p id="extractionHoldNote" class="stat-note">Locked until you reach the final room.</p>
+        </article>
+
+        <article class="stat-card action-card">
+          <span class="stat-label">Escape Tool</span>
+          <strong id="pushAwayStatus" class="stat-value">Ready</strong>
+          <p id="pushAwayNote" class="stat-note">Repels nearby mannequins. Press <kbd>Q</kbd> or use the button.</p>
+          <button id="pushAwayButton" class="action-button" type="button">Push Away</button>
+        </article>
+
+        <article class="stat-card action-card">
+          <span class="stat-label">Grenades</span>
+          <strong id="grenadeCount" class="stat-value">2 / 2</strong>
+          <p id="grenadeNote" class="stat-note">Press <kbd>E</kbd> to throw a grenade toward your aim point.</p>
+          <button id="grenadeButton" class="action-button secondary-action" type="button">Throw Grenade</button>
+        </article>
+      </div>
+
+      <div class="status-layout">
+        <article class="status-card">
+          <h2>Body Status</h2>
+          <div class="bar-row">
+            <span>Masculinity</span>
+            <div class="meter"><div id="maleBar" class="meter-fill male-fill"></div></div>
+          </div>
+          <div class="bar-row">
+            <span>Femininity</span>
+            <div class="meter"><div id="femaleBar" class="meter-fill female-fill"></div></div>
+          </div>
+          <div class="bar-row">
+            <span>Mannequin</span>
+            <div class="meter"><div id="mannequinBar" class="meter-fill mannequin-fill"></div></div>
+          </div>
+        </article>
+
+        <article class="status-card debug-card">
+          <h2>Debug Start</h2>
+          <label class="debug-field" for="debugRoomSelect">
+            <span>Start room</span>
+            <select id="debugRoomSelect"></select>
+          </label>
+          <button id="debugRestartButton" class="action-button" type="button">Restart From Room</button>
+        </article>
+
+        <details class="status-card help-card">
+          <summary>How To Play</summary>
+          <ul class="rules-list">
+            <li>Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys.</li>
+            <li>Aim with the mouse and shoot with click or <kbd>Space</kbd>.</li>
+            <li>Each mannequin takes multiple hits to shatter.</li>
+            <li>Touching mannequins feminizes you, then converts body parts into mannequin limbs.</li>
+            <li>Grab the glowing bottle to reverse one mannequin stage and reset the 60-second mannequin timer.</li>
+            <li>Push through each room, then hold extraction in the finale to escape.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="game-panel">
+      <div class="game-main-row">
+        <div class="canvas-stack">
+          <div class="canvas-frame">
+            <canvas id="gameCanvas" width="960" height="540" aria-label="Mannequin Escape Game"></canvas>
+            <div class="legend">
+              <span><i class="swatch player-swatch"></i>You</span>
+              <span><i class="swatch enemy-swatch"></i>Mannequins</span>
+              <span><i class="swatch heal-swatch"></i>Heal Bottle</span>
+              <span><i class="swatch exit-swatch"></i>Extraction</span>
+            </div>
+          </div>
+          <div id="toast" class="toast" aria-live="polite"></div>
+        </div>
+
+        <aside class="feed-rail">
+          <article class="feed-card">
+            <div class="feed-card-header">
+              <h2>Current Penalties</h2>
+              <span id="penaltyCount" class="feed-count">0 active</span>
+            </div>
+            <ul id="penaltyList" class="penalty-list">
+              <li>No penalties active.</li>
+            </ul>
+          </article>
+
+          <article class="feed-card">
+            <div class="feed-card-header">
+              <h2>Transformation Log</h2>
+              <span class="feed-count">Newest first</span>
+            </div>
+            <ul id="transformationLog" class="event-log">
+              <li>No transformation events yet.</li>
+            </ul>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <section id="overlay" class="overlay hidden" aria-live="polite">
+    <div class="overlay-card">
+      <p id="overlayTag" class="overlay-tag">Outcome</p>
+      <h2 id="overlayTitle">Escape Complete</h2>
+      <p id="overlayDescription" class="overlay-description"></p>
+      <div id="overlayStats" class="overlay-stats"></div>
+      <button id="restartButton" class="restart-button" type="button">Play Again</button>
+    </div>
+  </section>
+
+  <section id="pauseOverlay" class="overlay hidden" aria-live="polite">
+    <div class="overlay-card pause-card">
+      <p class="overlay-tag">Paused</p>
+      <h2>Run Paused</h2>
+      <p class="overlay-description">Press <kbd>Esc</kbd> to resume, or use one of the buttons below.</p>
+      <div class="pause-actions">
+        <button id="resumeButton" class="restart-button" type="button">Resume</button>
+        <button id="pauseRestartButton" class="action-button secondary-action" type="button">Restart</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="./src/game.js"></script>
+</body>
+</html>

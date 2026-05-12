@@ -1,0 +1,63 @@
+# M5.5.8 Consolidate Transformation Rule Schema
+
+Status: Todo  
+Priority: Medium  
+Size: Medium/Large  
+Tags: transformation, body-parts, rules, data-driven
+
+## Goal
+
+Consolidate transformation rule data so feminisation stages, mannequin parts, penalties, timer rules, identity labels, and progression display weighting have one clear source of truth.
+
+The current system is partly data-driven, but thresholds and labels are still scattered.
+
+## Scope
+
+- Define transformation stage thresholds in data.
+- Define feminisation increment/progression in data.
+- Define mannequin part selection rules in data where practical.
+- Define touch cooldown in transformation data.
+- Define mannequin timer duration and trigger rules in data.
+- Define identity labels in data.
+- Define transformation progress display weighting in data.
+- Keep the current male-to-female then mannequin-part behaviour unchanged.
+
+## Out of Scope
+
+- Do not rebalance transformation.
+- Do not add new transformation stages.
+- Do not change healing rules, except where needed to read from the consolidated schema.
+- Do not add cutscenes.
+- Do not add NPC reactions.
+
+## Acceptance Criteria
+
+- Transformation thresholds are read from data.
+- Touch cooldown is read from data.
+- Mannequin timer duration is read from data.
+- Identity labels are read from data.
+- Progress display weighting is read from data.
+- Existing transformation order remains unchanged.
+- Healing still only removes mannequin parts.
+- Full conversion still ends the run.
+
+## Tests Required
+
+- Unit tests cover feminisation threshold progression.
+- Unit tests cover mannequin part selection without repeats.
+- Unit tests cover touch cooldown.
+- Unit tests cover mannequin timer expiry.
+- Unit tests cover identity label selection.
+- Existing Playwright smoke test passes.
+- Run:
+  - `npm test`
+  - `npm run build`
+  - `npm run test:e2e`
+
+## Manual Checks
+
+- Get touched several times and confirm feminisation happens first.
+- Continue contact and confirm mannequin parts are added after feminisation.
+- Confirm body parts do not repeat while active.
+- Confirm timer starts after mannequin part transformation.
+- Confirm full mannequin conversion still ends the run.

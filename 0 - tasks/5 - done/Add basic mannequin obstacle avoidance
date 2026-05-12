@@ -1,0 +1,119 @@
+# Add Basic Mannequin Obstacle Avoidance
+
+Status: Implemented  
+Priority: Medium  
+Size: Medium  
+Tags: mannequins, ai, pathfinding, obstacle-avoidance, movement, room-layout
+
+## Goal
+
+Improve mannequin movement so they do not simply run straight at the player when another mannequin or obstacle is in the way.
+
+The mannequins are not meant to be stupid. They are controlled by intelligent nanobots, so even if their movement is stiff and unsettling, they should still show some basic tactical awareness.
+
+## Problem
+
+Right now, mannequins mostly chase directly toward the player.
+
+That works for the current proof of concept, but it creates problems:
+
+- mannequins can bunch up behind each other
+- faster mannequins may get stuck behind slower ones
+- the horde can become a messy blob
+- future furniture, props, doors, and room obstacles may break movement
+- mannequins may look unintelligent rather than controlled and dangerous
+
+## Scope
+
+- Add basic avoidance so mannequins try to move around other mannequins blocking their path.
+- Add basic obstacle avoidance for static room objects.
+- Preserve the current chase behaviour as the core intent.
+- Keep the solution lightweight and suitable for the current proof of concept.
+- Prepare the movement system for future furniture and room props.
+- Avoid hardcoding behaviour directly into the view layer.
+- Keep mannequin movement stiff and unnatural, not overly human.
+
+## Desired Behaviour
+
+```txt
+Mannequin detects player direction.
+Mannequin checks whether another mannequin or obstacle blocks the direct path.
+If blocked, mannequin adjusts its movement direction slightly.
+Mannequin continues trying to reach the player.
+
+## Completion Notes
+
+- Added lightweight mannequin steering that keeps direct chase as the core intent.
+- Mannequins now add a sideways avoidance vector when another mannequin blocks the direct path toward the player.
+- Added support for static rectangular room obstacles through `roomLayout.obstacles`, preparing movement for future furniture/props.
+- Kept avoidance in simulation code rather than the view layer.
+- No full pathfinding or visual expansion was added.
+- Added sparse placeholder furniture obstacles to each Phaser room so the obstacle system is visible in play.
+- Rendered obstacles as simple room props from layout data, keeping them clear of spawn and exit door openings.
+- Added circle-vs-rectangle separation so both the player and mannequins are kept outside furniture obstacles.
+- Added Arcade physics obstacle colliders so the player cannot pass through the visible placeholder furniture.
+- Updated spawn placement to choose a clear doorway-adjacent fallback point when the selected spawn point overlaps furniture.
+- Updated grenade and heal-bottle pickup placement so pickups skip furniture-overlapped candidate points.
+- Added data-driven mannequin intelligence tiers: dull, normal, intelligent, and super intelligent.
+- Added room-aware grid pathfinding for intelligent mannequins so they can route around long furniture obstacles instead of relying only on local steering.
+- Kept dull mannequins intentionally poor at obstacle handling and slower to change decisions.
+- Replaced fixed room furniture positions with random room-layout generation.
+- Rooms now request 2-5 obstacles, with generated obstacle coverage capped at 30% of playable room area.
+- Generated obstacles avoid spawn doors, the exit door, player spawn, and each other.
+
+## Files Changed
+
+- `src-phaser/content/rooms.js`
+- `src-phaser/content/rooms.test.js`
+- `src-phaser/content/mannequinTypes.js`
+- `src-phaser/content/mannequinTypes.test.js`
+- `src-phaser/scenes/RunScene.js`
+- `src-phaser/simulation/entities/enemy.js`
+- `src-phaser/simulation/math.js`
+- `src-phaser/simulation/math.test.js`
+- `src-phaser/simulation/roomLayout.js`
+- `src-phaser/simulation/roomLayout.test.js`
+- `src-phaser/simulation/systems/enemySystem.js`
+- `src-phaser/simulation/systems/enemySystem.test.js`
+- `src-phaser/simulation/systems/pickupSystem.js`
+- `src-phaser/simulation/systems/pickupSystem.test.js`
+- `src-phaser/simulation/systems/spawnSystem.js`
+- `src-phaser/simulation/systems/spawnSystem.test.js`
+- `src-phaser/view/RoomView.js`
+- `0 - tasks/3 - doing/Add basic mannequin obstacle avoidance`
+
+## Tests Run
+
+- [x] npm test
+- [x] npm run build
+- [x] npm run test:e2e
+- [ ] npm test after furniture placeholder update - command rejected before execution
+- [ ] npm run build after furniture placeholder update - not run because the first verification command was rejected
+- [ ] npm run test:e2e after furniture placeholder update - not run because the first verification command was rejected
+- [ ] npm test after player-collider/spawn-fallback update - command rejected before execution
+- [ ] npm run build after player-collider/spawn-fallback update - not run because the first verification command was rejected
+- [ ] npm run test:e2e after player-collider/spawn-fallback update - not run because the first verification command was rejected
+- [x] npm test after pickup obstacle fix
+- [x] npm run build after pickup obstacle fix
+- [x] npm run test:e2e after pickup obstacle fix
+- [x] npm test after mannequin intelligence/pathfinding update
+- [x] npm run build after mannequin intelligence/pathfinding update
+- [x] npm run test:e2e after mannequin intelligence/pathfinding update
+- [x] npm test after random furniture layout update
+- [x] npm run build after random furniture layout update
+- [x] npm run test:e2e after random furniture layout update
+
+## Manual Checks For Becci
+
+- [ ] Spawn a small crowd and confirm mannequins no longer stack into one perfect line when chasing.
+- [ ] Confirm mannequins still primarily move toward the player.
+- [ ] Confirm the movement still feels stiff/unnatural rather than smooth human pathfinding.
+- [ ] Confirm the placeholder furniture does not sit in front of spawn or exit doors.
+- [ ] Confirm the player can navigate around the furniture without the room feeling clogged.
+- [ ] Confirm the player can no longer walk through furniture.
+- [ ] Confirm mannequins do not spawn inside or on top of furniture.
+- [ ] Confirm grenade and heal-bottle pickups do not spawn inside or on top of furniture.
+- [ ] Confirm quick/intelligent mannequins can route around long furniture obstacles.
+- [ ] Confirm tank/mega-tank dull mannequins still feel slower and less capable when blocked.
+- [ ] Restart rooms a few times and confirm furniture amount/placement changes.
+- [ ] Confirm rooms still feel navigable and not more than lightly furnished.

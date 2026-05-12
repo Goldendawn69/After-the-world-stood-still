@@ -1,0 +1,59 @@
+# M5.5.7 Move Pickup And Healing Item Rules Into Data
+
+Status: Todo  
+Priority: Medium  
+Size: Medium  
+Tags: pickups, healing, items, data-driven, balance
+
+## Goal
+
+Move pickup and healing rules into item/pickup data so healing bottles, grenade pickups, pickup radius, spawn timing, and pickup effects are easier to tune later.
+
+This prepares for inventory, mission loot, base stock, and future item types.
+
+## Scope
+
+- Add item/pickup data definitions.
+- Define heal bottle as an item.
+- Define grenade pickup as an item.
+- Move pickup radius values into item data.
+- Move grenade pickup interval into pickup data.
+- Move heal effect metadata into item/effect data where practical.
+- Keep current healing behaviour unchanged.
+
+## Out of Scope
+
+- Do not add inventory yet.
+- Do not change healing into carried bottles yet.
+- Do not add crafting.
+- Do not add searchable containers.
+- Do not change transformation reversal rules.
+
+## Acceptance Criteria
+
+- Pickup types are defined as item ids/data.
+- Heal bottle radius comes from item data.
+- Grenade pickup radius comes from item data.
+- Grenade pickup timing comes from data.
+- Heal bottle still removes only mannequin parts.
+- Healing still does not reverse feminisation.
+- Grenade pickup still restores grenade inventory up to max.
+
+## Tests Required
+
+- Unit tests cover item definitions.
+- Unit tests cover heal pickup collection behaviour.
+- Unit tests cover grenade pickup collection behaviour.
+- Unit tests cover pickup radius usage where practical.
+- Playwright smoke test still passes.
+- Run:
+  - `npm test`
+  - `npm run build`
+  - `npm run test:e2e`
+
+## Manual Checks
+
+- Trigger mannequin transformation and confirm heal bottle behaviour.
+- Collect heal bottle and confirm one mannequin part is removed.
+- Confirm feminisation is not reversed.
+- Use grenades and confirm grenade pickup restores inventory.
