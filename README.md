@@ -1,26 +1,41 @@
 # After the world stood still
 
-A browser survival prototype about escaping a mannequin outbreak while resisting staged transformation. The project is currently being migrated from a plain JavaScript prototype into a Phaser 3 + Vite version.
+A browser survival game prototype about escaping a mannequin outbreak while resisting staged transformation.
 
-The old prototype remains available as the design reference. The Phaser version is being built in parallel, one small migration story at a time.
+The project began as a plain JavaScript prototype and is now being migrated into a Phaser 3 + Vite version. The old prototype is still kept in the repo as a design reference while the Phaser version becomes the main playable path.
+
+Current GitHub home:
+
+```text
+https://github.com/Goldendawn69/After-the-world-stood-still.git
+```
 
 ## Current Status
 
-- Original prototype: `index.html`
-- Phaser version: `phaser.html`
-- Phaser source: `src-phaser/`
-- Migration tasks and backlog: `0 - tasks/`
-- Transformation narrative and penalty config: `src-phaser/config/transformationRules.json`
+Main playable path:
 
-The Phaser build currently includes room survival, mannequin spawning, movement, shooting, grenades, transformation stages, mannequin body-part penalties, a compact HUD, hit feedback, and an outcome summary overlay.
+- `phaser.html` is the Phaser/Vite entry point.
+- `src-phaser/` contains the new game code.
+- `index.html`, `styles.css`, and `src/game.js` are the old prototype reference.
+
+The Phaser version currently has:
+
+- room-based survival and progression
+- data-driven room layout, doors, player starts, spawn doors, and spawn pressure
+- sparse random furniture obstacles with collision
+- pickups and mannequin spawns that avoid furniture
+- mannequin enemy types with HP, speed, color, spawn weight, and intelligence
+- basic pathfinding, obstacle avoidance, and stuck recovery for smarter mannequin types
+- shooting, bullets, grenades, and a push-away tool
+- staged feminisation and mannequin body-part transformation
+- transformation penalties and healing
+- compact HUD, pause menu, debug menu, and run summary overlay
+- debug toggles for god mode, female mode, and unlocked doors
+- placeholder audio, dialogue, sprite manifest, and room-pipeline files for future work
+
+The old prototype should not be deleted yet. It is still useful as a design comparison while the Phaser version catches up and then moves beyond it.
 
 ## Running The Game
-
-### Plain JavaScript Prototype
-
-Open `index.html` directly in a browser, or use VS Code Live Server.
-
-### Phaser Version
 
 Install dependencies:
 
@@ -28,19 +43,21 @@ Install dependencies:
 npm install
 ```
 
-Start the Vite dev server:
+Start the Phaser dev server:
 
 ```powershell
 npm run dev
 ```
 
-Then open the Vite URL shown in the terminal. The dev server is configured for the Phaser page.
+Then open the Vite URL shown in the terminal. The Vite setup serves the Phaser entry.
 
-In VS Code, you can also run the task:
+In VS Code, you can also run:
 
 ```text
 Start Phaser Vite Dev Server
 ```
+
+The plain JavaScript prototype can still be opened directly from `index.html`, or through VS Code Live Server.
 
 ## Controls
 
@@ -51,67 +68,216 @@ Start Phaser Vite Dev Server
 - `Q`: push mannequins away
 - `Esc`: pause or unpause
 - `Delete`: restart
+- Numpad decimal: open the debug menu
 
-## Tests
+## Debug Menu
 
-Run the JavaScript module tests:
+The Phaser build has a hidden debug menu for testing migration work quickly. It currently supports:
+
+- changing the active room
+- restarting from a selected room
+- god mode
+- female mode
+- unlock-all-doors mode
+
+God mode also shows a small `GOD` marker in the bottom-right HUD area while active.
+
+## Verification
+
+Run unit tests:
 
 ```powershell
 npm test
 ```
 
-Run the production build:
+Run a production build:
 
 ```powershell
 npm run build
 ```
 
-Run the Playwright browser smoke tests:
+Run Playwright browser smoke tests:
 
 ```powershell
-npm run test:browser
+npm run test:e2e
 ```
 
-The browser tests start the Vite dev server automatically.
+`npm run test:browser` is also available and currently aliases the same Playwright test suite.
 
-## Project Structure
+The expected completion cadence for Phaser gameplay work is:
+
+```text
+npm test
+npm run build
+npm run test:e2e
+```
+
+## Project Folders
 
 ```text
 .
-├── index.html                 Plain JavaScript prototype entry
-├── phaser.html                Phaser/Vite entry
-├── src/                       Original prototype scripts
-├── src-phaser/                Phaser migration source
-│   ├── config/                Constants and configurable game data
-│   ├── content/               Room and body-part content
-│   ├── input/                 Input bindings and action state
-│   ├── scenes/                Phaser scenes
-│   ├── simulation/            Plain JS gameplay systems
-│   ├── ui/                    DOM HUD and overlays
-│   └── view/                  Phaser rendering adapters and effects
-├── tests/                     Browser smoke tests
-└── 0 - tasks/                 Migration backlog and task notes
+|-- 0 - Gameplay Ideas/       Design notes, story notes, systems ideas, and future direction
+|-- 0 - graphic Ideas/        Reference images and visual inspiration
+|-- 0 - tasks/                Active task workflow and migration backlog
+|-- - - old stuff to delete/  Older migration notes kept temporarily for reference
+|-- .vscode/                  Local VS Code task definitions
+|-- dist/                     Vite build output, generated by npm run build
+|-- node_modules/             Installed npm dependencies
+|-- src/                      Old plain JavaScript prototype code
+|-- src-phaser/               Current Phaser migration source
+|-- test-results/             Playwright output, generated during browser tests
+|-- tests/                    Playwright smoke tests
 ```
 
-## Design Direction
+Generated folders such as `dist/`, `node_modules/`, and `test-results/` should not be treated as authored game source.
 
-The goal is a top-down survival game with tense room-based encounters, compact HUD information, readable combat feedback, and transformation pressure that affects both story and mechanics.
+## Task Workflow
 
-Mannequin transformation is intended to be a punishment system:
+Task tracking lives in `0 - tasks/`.
+
+```text
+0 - tasks/
+|-- TASK-README.md
+|-- 1 - backlog/
+|-- 2 - todo/
+|-- 3 - doing/
+|-- 4 - blocked/
+|-- 5 - done/
+```
+
+Important workflow rules:
+
+- Read `0 - tasks/TASK-README.md` before doing task-file work.
+- Work on the single task in `3 - doing` unless explicitly told otherwise.
+- Do not scan or start unrelated task folders unless requested.
+- Do not move task files to done unless explicitly requested.
+- Update the active task file with completion notes, changed files, tests run, and manual checks when a task is completed.
+
+## Phaser Source Map
+
+```text
+src-phaser/
+|-- main.js
+|-- assets/
+|-- audio/
+|-- config/
+|-- content/
+|-- input/
+|-- scenes/
+|-- simulation/
+|-- ui/
+|-- view/
+```
+
+### Entry And Scene
+
+- `src-phaser/main.js`: boots Phaser and loads the run scene.
+- `src-phaser/scenes/RunScene.js`: main Phaser scene. It connects input, simulation systems, DOM UI, and Phaser views. The scene should stay thin where practical.
+
+### Config And Content
+
+- `src-phaser/config/constants.js`: shared game constants such as world size, player speed, bullet values, grenade values, push-away values, and transformation timers.
+- `src-phaser/config/transformationRules.json`: authored transformation text, mannequin body-part penalties, and combined penalty rules.
+- `src-phaser/content/rooms.js`: data-driven room sequence, room definitions, layout data, doors, spawn pressure, and obstacle settings.
+- `src-phaser/content/mannequinTypes.js`: mannequin type data and intelligence profiles.
+- `src-phaser/content/bodyParts.js`: mannequin body-part content.
+- `src-phaser/content/dialogue.js`: placeholder dialogue/narrative content for later story work.
+
+### Input
+
+- `src-phaser/input/actions.js`: stable input action shape.
+- `src-phaser/input/bindings.js`: keyboard and pointer bindings, including the numpad debug key.
+
+### Simulation
+
+Simulation code is plain JavaScript and should remain renderer-neutral where possible.
+
+- `src-phaser/simulation/runState.js`: creates the starting run state.
+- `src-phaser/simulation/math.js`: shared math and collision helpers.
+- `src-phaser/simulation/roomLayout.js`: resolves room definition data into concrete bounds, doors, spawns, and generated furniture obstacles.
+- `src-phaser/simulation/entities/enemy.js`: mannequin enemy factory.
+- `src-phaser/simulation/entities/projectile.js`: bullet factory.
+- `src-phaser/simulation/entities/grenade.js`: grenade factory.
+
+Systems:
+
+- `combatSystem.js`: shooting, bullets, ammo, and projectile hits.
+- `enemySystem.js`: mannequin movement, obstacle avoidance, pathfinding, collision separation, and stuck recovery.
+- `grenadeSystem.js`: grenade charge, throw, travel, detonation, blast damage, and shove.
+- `outcomeSystem.js`: run ending and outcome reasons.
+- `pickupSystem.js`: healing and grenade pickup spawning/collection.
+- `roomSystem.js`: room timer, exit unlock, and room progression.
+- `spawnSystem.js`: mannequin spawn timing, type selection, spawn doors, and obstacle-safe spawn placement.
+- `toolSystem.js`: push-away tool cooldown, stun, and shove.
+- `transformationRules.js`: resolver for transformation rule data.
+- `transformationSystem.js`: feminisation, mannequin body parts, healing, timers, and transformation log.
+
+### UI
+
+The HUD and menus are DOM overlays, not Phaser text objects.
+
+- `src-phaser/ui/HudBridge.js`: live HUD adapter.
+- `src-phaser/ui/hudSelectors.js`: derived HUD display state.
+- `src-phaser/ui/PauseMenuOverlay.js`: pause menu.
+- `src-phaser/ui/DebugMenuOverlay.js`: debug menu.
+- `src-phaser/ui/RunSummaryOverlay.js`: end-of-run summary.
+
+### View
+
+View files adapt simulation state into Phaser display objects.
+
+- `src-phaser/view/RoomView.js`: room shell, doors, furniture placeholders, and exit visuals.
+- `src-phaser/view/EnemyView.js`: mannequin placeholder sprites, health blocks, colors, and hit feedback.
+- `src-phaser/view/ProjectileView.js`: bullet visuals.
+- `src-phaser/view/GrenadeView.js`: grenade visuals.
+- `src-phaser/view/PickupView.js`: pickup visuals.
+- `src-phaser/view/FxView.js`: temporary effects.
+
+### Future Placeholder Areas
+
+- `src-phaser/assets/manifest.js`: stable asset manifest keys for future sprite/audio work.
+- `src-phaser/audio/SoundBridge.js`: sound hook placeholder.
+- `src-phaser/content/dialogue.js`: narrative shell placeholder.
+
+## Tests
+
+Most Phaser modules have nearby `*.test.js` files using Node's built-in test runner.
+
+Important test areas:
+
+- content data tests for rooms and mannequin types
+- room layout tests for door/spawn resolution and obstacle generation
+- simulation system tests for combat, enemies, grenades, pickups, rooms, spawning, tools, and transformation
+- UI tests for HUD, pause menu, debug menu, and run summary overlay
+- view tests for enemy rendering state
+- `tests/phaser-smoke.spec.js` for Playwright browser smoke coverage
+
+## Current Design Direction
+
+The goal is a tense top-down survival game where the player moves through rooms during a mannequin outbreak.
+
+Current gameplay direction:
+
+- rooms should become more authored and data-driven over time
+- mannequins should feel different by type and intelligence
+- furniture/obstacles should support hiding, routing, and future room dressing
+- spawning should eventually shift toward a more careful "sneak/noise/wake sleeping mannequins" structure rather than constant pressure spawning
+- sprites, audio, dialogue, and authored rooms should be layered in after the data boundaries are strong enough
+
+Transformation remains a core pressure system:
 
 - feminisation happens in staged narrative steps first
 - mannequin body parts transform afterwards
-- transformed parts apply gameplay penalties
+- transformed body parts apply gameplay penalties
 - combined transformed parts can create harsher effects
-- recovery items can reverse mannequin parts before the final lock
+- healing can remove mannequin parts before the final lock
+- full mannequin conversion ends the run
 
-The current transformation text and penalty values live in:
+## Important Notes For Future Work
 
-```text
-src-phaser/config/transformationRules.json
-```
-
-That file is intended to become the main tuning point for narrative variants and balance.
-
-## Story Concept
-[Story concept and 'sale pitch'](.\StoryIdea.md)
+- Keep the old prototype intact until the Phaser version is ready to replace it.
+- Keep `RunScene` as an integration layer, not the home for every rule.
+- Prefer adding data to `content/` or `config/` instead of hardcoding new values inside scene/view files.
+- Keep gameplay systems renderer-neutral where possible.
+- For browser-visible Phaser work, run `npm test`, `npm run build`, and `npm run test:e2e` before calling a task complete.
+- Use the task file as the durable handoff record for active work.
