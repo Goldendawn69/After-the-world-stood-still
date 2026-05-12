@@ -1,4 +1,4 @@
-# Mannequin Escape
+# After the world stood still
 
 A browser survival prototype about escaping a mannequin outbreak while resisting staged transformation. The project is currently being migrated from a plain JavaScript prototype into a Phaser 3 + Vite version.
 
